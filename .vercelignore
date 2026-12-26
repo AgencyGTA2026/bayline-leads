@@ -1,0 +1,15 @@
+.env*
+.local/
+*.sqlite*
+*.db
+*.db-*
+*.dump
+*.csv
+*.log
+*.pem
+*.key
+exports/
+backups/
+supabase/
+supabase.sql
+tests/
