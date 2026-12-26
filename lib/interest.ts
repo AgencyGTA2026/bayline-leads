@@ -1,3 +1,5 @@
+import type {SignupAlert} from './signup-alert'
+
 export type Entry =
   | { action:'signup', source:string, email:string, token:string }
   | { action:'survey', trade:string, pilot:string, token:string }
@@ -48,7 +50,7 @@ export async function saveLocal(entry: Entry, path: string) {
   } finally { db.close() }
 }
 
-export async function save(entry:Entry) {
+export async function save(entry:Entry): Promise<SignupAlert | void> {
   const url = process.env.SUPABASE_URL?.trim()
   const key = process.env.SUPABASE_SECRET_KEY?.trim()
   const dbPath = process.env.BAYLINE_SQLITE_PATH?.trim()
@@ -63,10 +65,24 @@ export async function save(entry:Entry) {
     return saveLocal(entry,'.local/leads.sqlite')
   }
   if (!url || !key || !url.startsWith('https://')) throw new Error('Missing server database configuration')
-  const res = await fetch(new URL('/rest/v1/rpc/bayline_interest',url), {
+  // Let the email primary key decide which concurrent request owns the alert.
+  // PostgREST returns only the inserted timestamp, or [] on a duplicate.
+  const signup = entry.action === 'signup'
+  const endpoint = signup
+    ? '/rest/v1/waitlist?on_conflict=email&select=signed_up_utc'
+    : '/rest/v1/rpc/bayline_interest'
+  const headers: Record<string,string> = {'Content-Type':'application/json',apikey:key}
+  if (signup) headers.Prefer = 'resolution=ignore-duplicates,return=representation'
+  const res = await fetch(new URL(endpoint,url), {
     method:'POST', cache:'no-store', redirect:'error', signal:AbortSignal.timeout(8000),
-    headers:{'Content-Type':'application/json',apikey:key},
-    body:JSON.stringify({payload:entry})
+    headers,
+    body:JSON.stringify(signup
+      ? {email:entry.email, source:entry.source, edit_id:entry.token}
+      : {payload:entry})
   })
   if (!res.ok) throw new Error('Database write failed')
+  if (signup) {
+    const rows = await res.json()
+    if (rows.length === 1) return {source:entry.source, signedUpUtc:rows[0].signed_up_utc}
+  }
 }

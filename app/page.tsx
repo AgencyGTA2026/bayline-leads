@@ -72,7 +72,7 @@ export default function Home(){
  <section id="faq" className="frame section"><div><div className="kicker"><span className="stripes"/>FAQ</div><h2>Common questions</h2></div><div>{questions.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div></section>
  <div className="band"><div className="frame"><h2>Interested in the Durham pilot?</h2><button className="btn gold" onClick={join}>{cta}</button></div></div>
  </main>
- <footer className="frame"><Logo/><span>Bayline Digital Inc. · Whitby, Ontario</span></footer>
+ <footer className="frame"><Logo/><span>Bayline Digital Inc. · Whitby, Ontario</span><a className="studio-link" href="https://www.baylinedigital.com/">Visit Bayline Digital <span aria-hidden="true">↗</span></a></footer>
  <dialog ref={dialog} aria-labelledby="thanks" onClose={()=>setError('')}><button type="button" aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X/></button>
  <div className="kicker"><Check size={20}/> Durham pilot</div><h2 id="thanks">You’re on the list.</h2>
  {state==='done'?<><p>Thanks for the feedback. We’ll contact you when the pilot is ready.</p><button className="btn gold" onClick={()=>dialog.current?.close()}>Done</button></>:<form method="post" action="/api/interest" onSubmit={e=>submit(e,true)}><p>Two optional questions will help us plan the first reports.</p>

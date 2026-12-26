@@ -1,6 +1,6 @@
 # Bayline Leads — Durham Construction Brief
 
-This is a standalone Next.js project for leads.baylinedigital.com. Open this folder in Codex as its own project. It includes the original landing page, excavator artwork, local fonts, three-page sample, waitlist form, optional trade and $79 CAD/month survey, and referral tracking. It starts with an empty database. No private records or credentials are included. The app sends no emails and collects no payments.
+This is a standalone Next.js project for leads.baylinedigital.com. Open this folder in Codex as its own project. It includes the original landing page, excavator artwork, local fonts, three-page sample, waitlist form, optional trade and $79 CAD/month survey, and referral tracking. It starts with an empty database. No private records or credentials are included. The app can email the owner when someone joins. It sends no subscriber emails and collects no payments.
 
 ## Local preview
 
@@ -67,7 +67,15 @@ Add these [environment variables](https://vercel.com/docs/environment-variables)
 | `SUPABASE_SECRET_KEY` | The server key beginning with `sb_secret_`, stored as [Secret](https://vercel.com/docs/environment-variables/sensitive-environment-variables) |
 | `BAYLINE_SQLITE_PATH` | Omit this variable entirely |
 
-Never add a `NEXT_PUBLIC_` prefix. The browser sends JSON to `POST /api/interest`. Only the server calls the Supabase RPC. Use a separate Supabase project for preview writes or leave preview variables unset. Redeploy after changing variables. [Connected Git pushes](https://vercel.com/docs/getting-started-with-vercel) can trigger deployments, including production updates from `main`.
+Never add a `NEXT_PUBLIC_` prefix. The browser sends JSON to `POST /api/interest`. Only the server writes to Supabase. It inserts signups into waitlist and uses the RPC for surveys and activity. Use a separate Supabase project for preview writes or leave preview variables unset. Redeploy after changing variables. [Connected Git pushes](https://vercel.com/docs/getting-started-with-vercel) can trigger deployments, including production updates from `main`.
+
+#### Private signup alerts
+
+Set `RESEND_API_KEY` (send-only), `RESEND_FROM_EMAIL` (verified sender) and `SIGNUP_ALERT_TO` (one owner inbox) as Production secrets. Redeploy after any change. Leave all three unset to disable alerts.
+
+For Supabase signups, the server asks PostgREST to ignore email conflicts and return only the creation timestamp. A new row schedules an owner email after the response. Duplicates, surveys, analytics, manual database inserts and local SQLite signups do not trigger mail. The alert contains the referral tag, Toronto time and a link to the private Supabase table editor. Never put personal information into campaign tags.
+
+Email is best effort. Temporary failures retry twice with the same Resend idempotency key. Check Vercel logs for "Signup saved but owner notification failed" and use Supabase as the source of truth. A mail failure does not roll back the signup. A production test with a fresh synthetic address will generate a real owner email.
 
 ### 4. Verify the hosted app after approval
 
