@@ -1,7 +1,7 @@
 export const siteUrl = 'https://leads.baylinedigital.com/'
 export const siteName = 'Bayline Leads'
-export const title = 'Construction Leads in Durham Region, Ontario | Bayline'
-export const description = 'Track construction projects in Durham Region, Ontario. See who’s building, when to quote and what to ask. Read a free sample and join the pilot waitlist.'
+export const title = 'Ontario Construction Project Leads for Trades | Bayline'
+export const description = 'Find upcoming construction projects across Ontario. See who’s building and when to ask about work. Read a free sample and join the pilot waitlist.'
 export const image = {
   url: new URL('/earthworks.webp', siteUrl).href,
   width: 1402,
@@ -23,7 +23,7 @@ export const siteSchema = {
   },
   spatialCoverage: {
     '@type': 'AdministrativeArea',
-    name: 'Durham Region, Ontario, Canada',
+    name: 'Ontario, Canada',
   },
   hasPart: {
     '@type': 'DigitalDocument',

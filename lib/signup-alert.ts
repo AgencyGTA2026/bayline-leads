@@ -18,7 +18,7 @@ export async function notifyOwner({source, signedUpUtc}: SignupAlert) {
   const dashboard = ref ? 'https://supabase.com/dashboard/project/' + ref + '/editor' : 'https://supabase.com/dashboard'
   const body = JSON.stringify({
     from, to: [to],
-    subject: 'New signup — Durham Construction Brief',
+    subject: 'New signup — Ontario Construction Brief',
     text: [
       'Someone joined the Bayline Leads waitlist.',
       '', 'Referral source: ' + source, 'Toronto time: ' + time,

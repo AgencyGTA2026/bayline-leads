@@ -58,6 +58,7 @@ test('Resend sends only to the owner, omits private signup fields and reuses the
   assert.equal(options.body,calls[1].options.body)
   const message=JSON.parse(options.body)
   assert.deepEqual(message.to,['owner@example.com'])
+  assert.equal(message.subject,'New signup — Ontario Construction Brief')
   assert.match(message.text,/bayline_home/)
   assert.match(message.text,/Toronto time/)
   assert.doesNotMatch(options.body,/private@example|private-id|Excavation|free_only|db-fixture|mail-fixture/)

@@ -10,11 +10,11 @@ const trades=[
  {name:'Site services',icon:TrafficCone,copy:'Crews will build ramps and relocate utilities before work moves to the bridge deck. The construction notice describes marked or fenced work areas.',ask:'Will the change from foundations to deck work affect fencing or traffic control rentals?',link:bridgeNotice,action:'Metrolinx work notice'}
 ]
 const questions=[
- ['Where in Durham Region will you track projects?', 'The pilot will cover all eight municipalities in Durham Region, Ontario. The sample covers projects in Oshawa, Bowmanville (Clarington) and Uxbridge. We’ll also track work in Whitby, Ajax, Pickering, Scugog and Brock.'],
+ ['Which parts of Ontario will you cover?', 'The pilot is open to contractors, subcontractors and suppliers across Ontario. The projects in each brief will depend on your trade and the work we find that week. The free sample features Oshawa, Bowmanville and Uxbridge in Durham Region.'],
  ['Where do the project details come from?', 'We review planning applications, construction notices, contract awards and updates from builders. Each sample links to the sources so you can check the details yourself.'],
- ['Are these construction leads open for bids?', 'A project can be worth tracking before or after a general contractor is selected. We flag the project stage and suggest what to ask. Always confirm timing, eligibility and available work with the project team.'],
+ ['How is this different from a list of construction tenders?', 'A tender tells you what’s open for bids. We also follow projects in planning and after a contract award. For example, a bridge contractor may still need suppliers for landscaping once the deck is built. Check timing and available work with the project team.'],
  ['How much will it cost?', 'The sample and waitlist are free. We’re considering $79 CAD per month for a weekly report tailored to your trade. You can tell us what you think after joining. No payment details required.'],
- ['What happens when I join?', 'Bayline Digital will save your email to contact you about the Durham pilot. This is an early interest list. Weekly delivery hasn’t started. You can ask to be removed by replying to any pilot email.']
+ ['What happens when I join?', 'Bayline Digital will save your email to contact you about the Ontario pilot. This is an early interest list. Weekly delivery hasn’t started. You can ask to be removed by replying to any pilot email.']
 ]
 const pdf='/Durham-Trade-Samples.pdf'
 function reportEvent(event:string,details:Record<string,string>={}){
@@ -47,15 +47,15 @@ export default function Home(){
  <header><div className="frame nav"><Logo/><nav id="mainnav" className={menu?'open':''} onClick={()=>setMenu(false)}><a href="#sample">Sample report</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav><button className="btn dark" onClick={join}>{cta}</button><button className="mobile" aria-controls="mainnav" aria-expanded={menu} onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?<X/>:<Menu/>}</button></div></header>
  <main>
  <section className="frame hero">
- <div className="intro"><div className="kicker"><span className="stripes"/>Durham Region, Ontario</div>
- <h1>Know what’s <br/>being built <br/>in <span>Durham.<svg viewBox="0 0 320 19" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbb91a" d="M1 11Q110 -6 265 4L318 10 287 11 301 16Q160 7 4 19Z"/></svg></span></h1>
- <p>Find construction leads for your trade in Durham Region. Our weekly brief will show you who’s building, what stage they’re at and when to ask about work.</p>
+ <div className="intro"><div className="kicker"><span className="stripes"/>Construction project leads</div>
+ <h1>Know what’s <br/>being built <br/>in <span>Ontario.<svg viewBox="0 0 320 19" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbb91a" d="M1 11Q110 -6 265 4L318 10 287 11 301 16Q160 7 4 19Z"/></svg></span></h1>
+ <p>Find upcoming construction projects that fit your trade. Our weekly brief will show you who’s building, what stage they’re at and when to ask about work.</p>
  {state==='new'?<form method="post" action="/api/interest" onSubmit={e=>submit(e)} className="signup">
  <label><Mail size={21}/><input ref={email} required type="email" aria-label="Work email" name="email" placeholder="Your work email" autoComplete="email" maxLength={254} pattern="[^\s@]+@[^\s@]+\.[^\s@]+"/></label><input name="website" className="trap" aria-hidden tabIndex={-1} autoComplete="off"/>
  <button disabled={busy} className="btn gold">{busy?'Joining…':'Join the waitlist'}</button>
  </form>:<button className="btn dark" onClick={join}><Check size={20}/>{state==='done'?'You’re on the waitlist':'You’re on the list · Add your trade'}</button>}
  {error&&state==='new'&&<p role="alert">{error}</p>}
- <div className="fine">{state==='new'?'Free to join. We’ll email you about the pilot.':'Thanks for your interest in the Durham pilot.'}</div>
+ <div className="fine">{state==='new'?'Free to join. We’ll email you about the pilot.':'Thanks for your interest in the Ontario pilot.'}</div>
  </div>
  <Image className="art" src="/earthworks.webp" width={1402} height={1122} sizes="(max-width: 800px) min(90vw, 530px), (max-width: 1040px) 47vw, min(51vw, 746px)" alt="Illustration of an excavator and tower crane at an Ontario construction site" preload/>
  </section>
@@ -63,20 +63,20 @@ export default function Home(){
  <div><div className="kicker"><span className="stripes"/>Sample report</div><h2>See it for your trade</h2>
  <p>What does a new rail bridge in Oshawa mean for your crew? Choose a trade to see what to ask about the Wilson Road project.</p>
  <div className="switch">{trades.map(({name,icon:Icon},i)=><button key={name} aria-pressed={i===active} onClick={()=>setActive(i)}><Icon size={23}/>{name}<ChevronRight size={18}/></button>)}</div></div>
- <div className="paper"><div className="issue"><FileText size={19}/> Durham project brief <time>Dec 26, 2026</time></div>
+ <div className="paper"><div className="issue"><FileText size={19}/> Ontario project brief <time>Dec 26, 2026</time></div>
  <h3>Wilson Road rail bridge</h3><div className="meta"><MapPin size={16}/>Oshawa <b>·</b> Nov 2026 – Sep 2028</div>
  <p>Ledcor and Dragados Canada are delivering the Bowmanville GO extension as Bowmanville Construction Partners. See the <a className="source" href={bridgeNotice} target="_blank" rel="noreferrer">Metrolinx construction notice</a>.</p>
  <div aria-live="polite"><p>{item.copy}</p><strong>What to ask</strong><p>{item.ask}</p><a className="source" href={item.link} target="_blank" rel="noreferrer">{item.action}</a></div>
- <a className="download" href={pdf} target="_blank" rel="noreferrer" onClick={()=>count('pdf')}><Download size={19}/>Open the Durham sample PDF <small>3 pages</small></a></div>
+ <a className="download" href={pdf} target="_blank" rel="noreferrer" onClick={()=>count('pdf')}><Download size={19}/>Open the sample PDF <small>3 pages</small></a></div>
  </div></section>
  <section id="how" className="frame section"><div className="kicker"><span className="stripes"/>How it works</div><h2>From public notices to your inbox</h2>
- <div className="steps">{[[Search,'We track construction projects','We check planning applications, contract awards and construction notices across Durham Region.'],[HardHat,'We filter for your trade','We flag work for contractors, subcontractors and suppliers, from hauling fill to restoring a site.'],[ClipboardCheck,'You decide who to call','The pilot brief will give you a weekly shortlist with source links and specific questions to ask.']].map(([Icon,title,copy])=>{const Sym=Icon as typeof Search;return <article key={String(title)}><Sym size={34}/><h3>{String(title)}</h3><p>{String(copy)}</p></article>})}</div></section>
+ <div className="steps">{[[Search,'We track construction projects','We review development applications, contract awards and construction notices across Ontario.'],[HardHat,'We filter for your trade','We flag work for contractors, subcontractors and suppliers, from hauling fill to restoring a site.'],[ClipboardCheck,'You decide who to call','The pilot brief will give you a weekly shortlist with source links and specific questions to ask.']].map(([Icon,title,copy])=>{const Sym=Icon as typeof Search;return <article key={String(title)}><Sym size={34}/><h3>{String(title)}</h3><p>{String(copy)}</p></article>})}</div></section>
  <section id="faq" className="frame section"><div><div className="kicker"><span className="stripes"/>FAQ</div><h2>Common questions</h2></div><div>{questions.map(([q,a])=><details key={q}><summary>{q}<Plus size={20}/></summary><p>{a}</p></details>)}</div></section>
- <div className="band"><div className="frame"><h2>Interested in the Durham pilot?</h2><button className="btn gold" onClick={join}>{cta}</button></div></div>
+ <div className="band"><div className="frame"><h2>Interested in the Ontario pilot?</h2><button className="btn gold" onClick={join}>{cta}</button></div></div>
  </main>
  <footer className="frame"><Logo/><span>Bayline Digital Inc. · Whitby, Ontario</span><a className="studio-link" href="https://www.baylinedigital.com/">Visit Bayline Digital <span aria-hidden="true">↗</span></a></footer>
  <dialog ref={dialog} aria-labelledby="thanks" onClose={()=>setError('')}><button type="button" aria-label="Close" className="close" onClick={()=>dialog.current?.close()}><X/></button>
- <div className="kicker"><Check size={20}/> Durham pilot</div><h2 id="thanks">You’re on the list.</h2>
+ <div className="kicker"><Check size={20}/> Ontario pilot</div><h2 id="thanks">You’re on the list.</h2>
  {state==='done'?<><p>Thanks for the feedback. We’ll contact you when the pilot is ready.</p><button className="btn gold" onClick={()=>dialog.current?.close()}>Done</button></>:<form method="post" action="/api/interest" onSubmit={e=>submit(e,true)}><p>Two optional questions will help us plan the first reports.</p>
  <label htmlFor="trade">What kind of work do you quote?</label><input id="trade" name="trade" placeholder="e.g. Grading and excavation" required pattern=".*\S.*" maxLength={65}/>
  <fieldset><legend>Would you consider $79 CAD/month for a weekly brief tailored to your trade?</legend>

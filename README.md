@@ -1,4 +1,4 @@
-# Bayline Leads — Durham Construction Brief
+# Bayline Leads — Ontario Construction Brief
 
 This is a standalone Next.js project for leads.baylinedigital.com. Open this folder in Codex as its own project. It includes the original landing page, excavator artwork, local fonts, three-page sample, waitlist form, optional trade and $79 CAD/month survey, and referral tracking. It starts with an empty database. No private records or credentials are included. The app can email the owner when someone joins. It sends no subscriber emails and collects no payments.
 
